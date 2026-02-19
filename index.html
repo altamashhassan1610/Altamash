@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Year Together</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ffd6e8,#ff7eb3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+}
+
+.container{position:relative;z-index:10;padding:20px;}
+
+h1,.subtitle{display:inline-block;white-space:pre-wrap;text-align:center;}
+
+h1{
+  font-family:'Dancing Script',cursive;
+  font-size:2rem;
+  background:linear-gradient(90deg,#ff0066,#ff66aa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  font-style:italic;
+  margin-bottom:25px;
+  color:#660033;
+  font-size:1.1rem;
+}
+
+.closing{
+  margin-top:30px;
+  font-size:1rem;
+  color:#660033;
+}
+
+.bear{
+  font-size:70px;
+  animation:bounce 2s infinite;
+  margin-bottom:15px;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+}
+
+.buttons{
+  margin-top:25px;
+  display:flex;
+  justify-content:center;
+  gap:40px;
+}
+
+#yesBtn,#nextBtn{
+  padding:15px 40px;
+  font-size:1.2rem;
+  border-radius:50px;
+  border:none;
+  cursor:pointer;
+  color:white;
+  background:linear-gradient(45deg,#ff0033,#ff4d6d);
+  transition:0.3s;
+}
+
+#yesBtn:hover,#nextBtn:hover{transform:scale(1.1);}
+
+#noBtn{
+  padding:10px 25px;
+  font-size:1rem;
+  border-radius:30px;
+  border:2px solid red;
+  background:white;
+  color:red;
+  cursor:pointer;
+  position:relative;
+  transition:0.2s;
+}
+
+.heart{
+  position:fixed;
+  bottom:-50px;
+  font-size:22px;
+  animation:floatUp linear infinite;
+  pointer-events:none;
+  z-index:60;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(0.6);opacity:0;}
+  10%{opacity:1;}
+  90%{opacity:1;}
+  100%{transform:translateY(-110vh) scale(1.2);opacity:0;}
+}
+
+.star{
+  position:fixed;
+  bottom:-20px;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  animation:floatUp linear infinite;
+  pointer-events:none;
+  z-index:5;
+}
+
+.celebration,.page2{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ffd6e8,#ff7eb3);
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+  padding:20px;
+  overflow:hidden;
+}
+
+/* 🔥 UPDATED BOLD TEXT HERE */
+.page2 p{
+  max-width:700px;
+  font-size:1.15rem;
+  line-height:1.8;
+  color:#660033;
+  white-space:pre-wrap;
+  font-weight:700;
+}
+
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  top:-10px;
+  border-radius:50%;
+  animation:fall 3s linear forwards;
+  z-index:70;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainContent">
+  <div class="bear">🐻</div>
+  <h1 id="mainHeading"></h1>
+  <div class="subtitle" id="subHeading"></div>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div class="closing">
+    So lucky to have you as my friend our friendship is my favourite and best thing happened to me, I'm veryyy grateful to have you by side Halwi priya🐱🐱
+    ( Try to click no)🐱🐱
+  </div>
+</div>
+
+<div class="celebration" id="celebration">
+  <h2>Yayyyyyyyy!! 🥳🥳🥳💗❣️</h2>
+  <p>I knew you'd say yes... Thank you Halwi 🐱🐱🐱💗💗💗🎉🎉🥳🥳🥳🥳🧿</p>
+
+  <iframe id="spotifyPlayer"
+    style="margin-top:15px;width:90%;max-width:400px;height:80px;border-radius:15px;overflow:hidden;"
+    frameborder="0" allow="autoplay; encrypted-media"></iframe>
+
+  <button id="nextBtn" style="margin-top:20px;">Next ❤️</button>
+</div>
+
+<div class="page2" id="page2">
+  <p id="page2Text"></p>
+</div>
+
+<script>
+function typeText(id,text,speed,callback){
+  let i=0;
+  const el=document.getElementById(id);
+  el.innerHTML="";
+  function typing(){
+    if(i<text.length){
+      el.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(typing,speed);
+    }else if(callback){callback();}
+  }
+  typing();
+}
+
+window.onload=()=>{
+  typeText("mainHeading","Happiest one year together to us\nSamridhi (Halwi) 🐱",60,()=>{
+    typeText("subHeading","I hope we stay together forever for infinityyyyy years … 🐱\nwill you stay with me forever??🐱",40);
+  });
+};
+
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const mainContent=document.getElementById("mainContent");
+const celebration=document.getElementById("celebration");
+const spotifyPlayer=document.getElementById("spotifyPlayer");
+const nextBtn=document.getElementById("nextBtn");
+const page2=document.getElementById("page2");
+
+let heartsActive=true;
+
+function createHeart(){
+  if(!heartsActive) return;
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(4+Math.random()*3)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,300);
+
+function createStar(){
+  const star=document.createElement("div");
+  star.classList.add("star");
+  star.style.left=Math.random()*100+"vw";
+  star.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(star);
+  setTimeout(()=>star.remove(),8000);
+}
+setInterval(createStar,400);
+
+function stopHearts(){
+  heartsActive=false;
+  document.querySelectorAll(".heart").forEach(h=>h.remove());
+}
+
+function startHearts(){
+  heartsActive=true;
+}
+
+let messages=[
+  "Are you sure? 😿",
+  "Halwi 😹",
+  "Not happening! 😛",
+  "Try again! 😹",
+  "You can't press this 😌"
+];
+let msgIndex=0;
+
+function moveNo(){
+  const btnWidth=noBtn.offsetWidth;
+  const btnHeight=noBtn.offsetHeight;
+  const x=Math.random()*(window.innerWidth-btnWidth);
+  const y=Math.random()*(window.innerHeight-btnHeight);
+  noBtn.style.position="fixed";
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+  noBtn.innerText=messages[msgIndex];
+  msgIndex=(msgIndex+1)%messages.length;
+}
+
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("click",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+yesBtn.addEventListener("click",()=>{
+  spotifyPlayer.src="https://open.spotify.com/embed/track/3be9ACTxtcL6Zm4vJRUiPG?autoplay=1";
+  stopHearts();
+  mainContent.style.display="none";
+  celebration.style.display="flex";
+  launchConfetti();
+});
+
+function launchConfetti(){
+  for(let i=0;i<150;i++){
+    const conf=document.createElement("div");
+    conf.classList.add("confetti");
+    conf.style.left=Math.random()*100+"vw";
+    conf.style.backgroundColor=`hsl(${Math.random()*360},100%,60%)`;
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),4000);
+  }
+}
+
+nextBtn.addEventListener("click",()=>{
+  celebration.style.display="none";
+  page2.style.display="flex";
+  startHearts();
+
+  const finalText = `Thank you for being my friend, my safe place, and everything. Today we completed our one beautiful year together and stepping into our second year with joy. This one year has been filled with all the laughter, fights and countless beautiful memories that I will remember forever. Through every high and every lows every fight we stood with each other. I promise to keep choosing us. May we always support and understand each other, and make this bond stronger every single day. I am grateful to have you in my life and will always try my best to make your day better. Looking forward to build a lifetime of memories and dreams together, with you always forever.💗💗💗🐱`;
+
+  typeText("page2Text", finalText, 30);
+});
+</script>
+
+</body>
+</html>
